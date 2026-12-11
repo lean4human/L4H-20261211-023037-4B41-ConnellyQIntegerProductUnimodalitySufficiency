@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For length one, the range contains exactly exponent zero and the factor is the constant one. Length zero is excluded by the hypotheses.",
+      "clause": "ordinary-geometric-sum",
+      "conclusion": "The resulting polynomial is precisely the ordinary q-integer used in the factors of the conjecture, with every summand of coefficient one.",
+      "definitions": "Finset.range length has exactly the exponents from zero through length minus one. Summing the corresponding powers of the indeterminate gives the stated finite geometric polynomial.",
+      "dependencies": "Natural exponentiation and the polynomial indeterminate from Mathlib realize the monomials in this finite sum.",
+      "hypotheses": "Each occurrence of qInteger is applied to a positive ordinary length by the quantified positivity requirement on a.",
+      "nonvacuity": "Length one is permitted for every ordinary factor, so the geometric-sum convention already applies to legal boundary data.",
+      "quantifiers": "The geometric-sum definition applies uniformly to each positive ordinary length, and the same length convention is used when substituting the stride power.",
+      "scope_and_credit": "This definition is the q-integer convention given immediately after equation 1.1 on page 1 of the five authors’ paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower bounds include stride two and count one, and permit unit lengths. Zero lengths and a zero ordinary factor count fall outside the source domain.",
+      "clause": "universally-quantified-positive-parameters",
+      "conclusion": "For every admissible choice of these parameters, the subsequent disjunction is sufficient for the asserted coefficient property.",
+      "definitions": "The one-based indices of the paper correspond in order to the elements of Fin k, giving exactly one ordinary length per index.",
+      "dependencies": "Natural numbers, finite indices, and pointwise inequalities suffice to state the source parameter domain directly in Mathlib.",
+      "hypotheses": "The four successive Lean bounds express stride at least two, count at least one, pointwise positivity of the ordinary lengths, and positivity of the final length.",
+      "nonvacuity": "Take stride two, one ordinary factor, and both lengths one. All domain hypotheses hold, as does the floor bound at equality.",
+      "quantifiers": "The statement universally quantifies the stride, the ordinary factor count, a length for each ordinary factor, and the stride-factor length.",
+      "scope_and_credit": "The parameter range is from the first sentence of Conjecture 5.4 on page 14 and extends to arbitrarily many ordinary factors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at the floor bound counts. Division is by a stride of at least two, and the universal index set has at least one element.",
+      "clause": "divisibility-or-floor-bound",
+      "conclusion": "The disjunction is the antecedent of the implication to weak unimodality. Either arithmetic branch suffices for the same conclusion.",
+      "definitions": "Divisibility has stride as divisor and ordinary length as dividend. Division of a natural length by the positive natural stride gives the floor of the rational quotient.",
+      "dependencies": "Finset.univ accounts for each ordinary index once. Natural division, natural order, and divisibility supply the arithmetic comparisons.",
+      "hypotheses": "The displayed bound places b on the left and one plus the sum of the individual floor quotients on the right. The hypotheses require the disjunction of the two alternatives.",
+      "nonvacuity": "Stride two with a single ordinary length three and stride-factor length two meets the bound at equality and lies outside the divisibility branch.",
+      "quantifiers": "There is an existential quantifier over the k ordinary factors in the divisibility branch. Every ordinary index contributes one term to the sum in the other branch.",
+      "scope_and_credit": "Conjecture 5.4 gives the arithmetic disjunction in its first sentence. Corollary 4.3 on page 10 explicitly says the stride divides some ordinary length.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the stride-factor length is one, that factor equals one. With a single ordinary factor the product still has that ordinary factor and the stride factor.",
+      "clause": "stride-factor-and-full-product",
+      "conclusion": "The polynomial whose coefficients the conclusion tests is the product of the ordinary geometric sums multiplied by exactly one stride factor.",
+      "definitions": "The substitution of q to the stride power in the last q-integer yields a monomial of exponent r times j at each index j. The ordinary factors retain their original exponents.",
+      "dependencies": "Mathlib polynomial monomials, finite sums, multiplication, and the product over all finite indices build the specified polynomial.",
+      "hypotheses": "The positivity assumptions ensure that the ordinary factors and the stride factor each have constant coefficient one. Each finite product term is taken over the source factor set.",
+      "nonvacuity": "Stride two with ordinary lengths one and two and stride-factor length two gives the product of one plus q and one plus q squared, a legal instance of the definitions.",
+      "quantifiers": "The ordinary product ranges over all k indexed lengths. The stride factor ranges over the b exponents indexed from zero through b minus one.",
+      "scope_and_credit": "The exact product occurs after the displayed floor bound of Conjecture 5.4 on page 14, with the stride power as subscript of the final factor.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a constant polynomial the peak can be zero. The tail gives a weak decrease from the leading coefficient to zero and all later comparisons are equalities.",
+      "clause": "weak-unimodality-of-all-coefficients",
+      "conclusion": "Extend a finite peak witness by the nonincreasing zero tail. Conversely, truncating a Lean witness to the lesser of its index and the degree gives a peak on the finite coefficient sequence.",
+      "definitions": "Polynomial.coeff retains internal zeros. The two adjacent weak inequalities yield the finite weakly increasing and then weakly decreasing chain by transitivity.",
+      "dependencies": "Polynomial coefficient extraction supplies the natural-indexed sequence. The zero tail above the degree and nonnegative coefficients justify passage between the two formulations.",
+      "hypotheses": "All coefficients are nonnegative, and the constant coefficient of this product is one. The finite coefficient sequence therefore has a well-defined degree with zero coefficients beyond it.",
+      "nonvacuity": "When every length is one, the finite sequence has one coefficient and Lean admits the peak index zero with nonincreasing coefficients thereafter.",
+      "quantifiers": "A single natural index m witnesses both monotonicity ranges, and the adjacent comparisons quantify over every natural coefficient index on the relevant side.",
+      "scope_and_credit": "Page 1 gives the weak finite coefficient-chain definition used by Conjecture 5.4. The conclusion requires weak unimodality throughout the full sufficiency implication.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "51930d89501c37673a37153dc6a7864c4687107b605250fff7ec0d066c6b7b6e",
+  "repository": "lean4human/L4H-20261211-023037-4B41-ConnellyQIntegerProductUnimodalitySufficiency",
+  "reviewer_operation": "site-review-_CD6EncKm6-Rzzh0HeEpZ8AxrpkoCH6bkYW5EAmHzIU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Lean proposition realize the first implication of Section 5.2, Conjecture 5.4, on page 14 of the cited version. The audit accounts for the parameter bounds and positivity, the existential divisibility alternative and inclusive floor-sum bound, the geometric q-integer and stride substitution, and the product’s weak coefficient unimodality. Corollary 4.3 confirms the existential reading, and the definition on page 1 accounts for the full coefficient sequence. The distinct reverse implication begins with Moreover and explicitly adds a disjunctive restriction on factor count or stride.",
+  "source_digest": "24b540a3001a20785868d83aa54bbe502680049c498f87b6e7a38e8a2cd9de0c",
+  "target_id": "proposition"
+}

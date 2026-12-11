@@ -1,0 +1,103 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $s$, write $[s]_x=\\sum_{j=0}^{s-1}x^j$.",
+      "id": "ordinary-geometric-sum",
+      "lean_fragment": "    let qInteger (length : ℕ) : Polynomial ℕ :=\n      Finset.sum (Finset.range length) (fun j => (Polynomial.X : Polynomial ℕ) ^ j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $r\\ge 2$ and $k\\ge 1$ be integers, and let $a_1,\\ldots,a_k,b$ be positive integers.",
+      "id": "universally-quantified-positive-parameters",
+      "lean_fragment": "  ∀ (r k : ℕ) (a : Fin k → ℕ) (b : ℕ),\n    2 ≤ r → 1 ≤ k → (∀ i : Fin k, 1 ≤ a i) → 1 ≤ b →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose that $r\\mid a_i$ for at least one $i\\in\\{1,\\ldots,k\\}$, or that\n$$\nb\\le 1+\\sum_{i=1}^k\\left\\lfloor\\frac{a_i}{r}\\right\\rfloor.\n$$",
+      "id": "divisibility-or-floor-bound",
+      "lean_fragment": "    ((∃ i : Fin k, r ∣ a i) ∨\n      b ≤ 1 + Finset.sum Finset.univ (fun i : Fin k => a i / r)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the coefficient sequence of\n$$\nP(q)=\\left(\\prod_{i=1}^k[a_i]_q\\right)[b]_{q^r}\n$$\nis weakly unimodal.",
+      "id": "stride-factor-and-full-product",
+      "lean_fragment": "    let strideFactor : Polynomial ℕ :=\n      Finset.sum (Finset.range b) (fun j => (Polynomial.X : Polynomial ℕ) ^ (r * j))\n    let p : Polynomial ℕ :=\n      Finset.prod Finset.univ (fun i : Fin k => qInteger (a i)) * strideFactor",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $D=\\deg P$ and $P(q)=\\sum_{j=0}^D c_jq^j$, including every zero coefficient within this range. Weak unimodality means that for some integer $M$ with $0\\le M\\le D$,\n$$\nc_0\\le\\cdots\\le c_M\\ge\\cdots\\ge c_D.\n$$",
+      "id": "weak-unimodality-of-all-coefficients",
+      "lean_fragment": "    ∃ m : ℕ,\n      (∀ i : ℕ, i < m → p.coeff i ≤ p.coeff (i + 1)) ∧\n      (∀ i : ℕ, m ≤ i → p.coeff (i + 1) ≤ p.coeff i)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-48be4a90053f8e6e54ab4c3864fe3869d818c51a",
+  "reading": {
+    "en": {
+      "contribution": "This entry formalizes the full sufficiency direction of Conjecture 5.4, including both arithmetic alternatives and every permitted number of factors and stride.",
+      "credit": "Brendan B. Connelly, Ezekiel Ito, Thomas C. Martinez, Olha Shevchenko, and Kacey Yang posed this conjecture in 2026. Their paper proves the divisibility branch and the cases of one ordinary factor and of two ordinary factors at stride two. The Trureturing dossier credits Pacheco with a proof of full sufficiency in MathDB entry 374707. The proof text is absent from the supplied archive.",
+      "motivation": "A factor evaluated at a power of q has coefficients at spaced exponents. The conjecture proposes sufficient conditions for the product with ordinary q-integers to have a weakly unimodal coefficient sequence. The proposed length bound adds one to the sum of the integer quotients obtained by dividing each ordinary length by the stride.",
+      "statement": "For each positive integer $s$, write $[s]_x=\\sum_{j=0}^{s-1}x^j$. Let $r\\ge 2$ and $k\\ge 1$ be integers, and let $a_1,\\ldots,a_k,b$ be positive integers. Suppose that $r\\mid a_i$ for at least one $i\\in\\{1,\\ldots,k\\}$, or that\n$$\nb\\le 1+\\sum_{i=1}^k\\left\\lfloor\\frac{a_i}{r}\\right\\rfloor.\n$$\nProve that the coefficient sequence of\n$$\nP(q)=\\left(\\prod_{i=1}^k[a_i]_q\\right)[b]_{q^r}\n$$\nis weakly unimodal.",
+      "title": "Sufficiency in Connelly et al.’s conjecture on unimodal products of q-integers"
+    },
+    "zh": {
+      "contribution": "本条目完整形式化猜想 5.4 的充分性方向，保留两个算术条件的析取和原文允许的全部因子数与步长。",
+      "credit": "Brendan B. Connelly、Ezekiel Ito、Thomas C. Martinez、Olha Shevchenko 与 Kacey Yang 于 2026 年提出此猜想。原论文证明了整除分支、单个普通因子的情形，以及两个普通因子且步长为二的情形。Trureturing 档案记载 Pacheco 在 MathDB 第 374707 条给出了完整的充分性证明。本次所给档案缺少该证明的正文。",
+      "motivation": "把 q 替换为它的一个幂后，因子的非零项按固定步长排列。猜想给出普通 q 整数与这个因子相乘时，系数序列弱单峰的充分条件。长度上界是将各普通因子的长度除以步长，取整数商后求和，再加一。",
+      "statement": "对每个正整数 $s$，记 $[s]_x=\\sum_{j=0}^{s-1}x^j$。设 $r\\ge 2$、$k\\ge 1$ 都是整数，且 $a_1,\\ldots,a_k,b$ 都是正整数。若至少存在一个 $i\\in\\{1,\\ldots,k\\}$ 使得 $r\\mid a_i$，或满足\n$$\nb\\le 1+\\sum_{i=1}^k\\left\\lfloor\\frac{a_i}{r}\\right\\rfloor,\n$$\n证明多项式\n$$\nP(q)=\\left(\\prod_{i=1}^k[a_i]_q\\right)[b]_{q^r}\n$$\n的系数序列弱单峰。",
+      "title": "Connelly 等人关于 q 整数乘积单峰性的充分性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-023037-4B41-ConnellyQIntegerProductUnimodalitySufficiency",
+  "review_scope": {
+    "boundary_cases": "Stride two and a single ordinary factor are included. A length of one gives the constant factor one, equality in the floor bound qualifies, and the peak may occur at an endpoint or in a plateau. Internal zero coefficients remain in the sequence.",
+    "correspondence": {
+      "conclusion": "Every coefficient between the constant term and the leading term lies in the weakly increasing and then weakly decreasing sequence for some peak index. Lean expresses the two monotonicity ranges by adjacent inequalities on natural coefficient indices.",
+      "correspondence": "Finite indices enumerate all ordinary factors and all floor terms, and natural division by a positive stride is the floor quotient. The two polynomial sums and the product realize the paper’s factors over natural coefficients. Appending a zero tail preserves the finite unimodality condition by nonnegativity.",
+      "definitions": "Page 1 defines a q-integer as a finite geometric sum and uses weak inequalities for unimodality. Substitution of the stride power for q multiplies each exponent by the stride.",
+      "hypotheses": "The stride is at least two, there is at least one ordinary factor, and all lengths are positive. Either the stride divides some ordinary length or the length of the stride factor is at most one plus the sum of the floor quotients.",
+      "reviewer": "site-review-_CD6EncKm6-Rzzh0HeEpZ8AxrpkoCH6bkYW5EAmHzIU",
+      "scope": "The target is the forward implication in the first sentence of Conjecture 5.4, over the full parameter range. The separately stated restricted necessity implication begins in the final sentence. Corollary 4.3 and Propositions 4.5 and 5.3 prove partial cases of the frozen implication.",
+      "source_statement": "The first sentence and displayed condition of Conjecture 5.4 in Section 5.2, page 14 of arXiv version 1, assert weak unimodality of the product under an arithmetic disjunction."
+    },
+    "dependencies": "The frozen file imports Mathlib for natural arithmetic, finite sums and products, and polynomial coefficients. Its local definitions specify the whole proposition. The source attribution uses the original paper and the later report is credited to the dossier.",
+    "domains": "Positive integers in the paper correspond to the positive natural lengths and lower bounds in Lean. The paper’s one-based ordinary factor indices correspond bijectively to Fin k, and polynomial coefficients are natural numbers.",
+    "nonvacuity": "With stride two and all lengths one the floor bound holds at equality and the product is constant. With stride two, one ordinary factor of length two and stride-factor length three, divisibility holds while the floor bound fails.",
+    "preparer": "site-publication-48be4a90053f8e6e54ab4c3864fe3869d818c51a",
+    "reviewer": "site-review-_CD6EncKm6-Rzzh0HeEpZ8AxrpkoCH6bkYW5EAmHzIU",
+    "source_sha256": "24b540a3001a20785868d83aa54bbe502680049c498f87b6e7a38e8a2cd9de0c",
+    "target_digest": "bf8966ba4fa8be4d9330fff6440e0e039d29545333109e3a807be490e1d1e8a7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Brendan B. Connelly",
+      "Ezekiel Ito",
+      "Thomas C. Martinez",
+      "Olha Shevchenko",
+      "Kacey Yang"
+    ],
+    "locator": "Page 14, Section 5.2, opening sentence and displayed condition of Conjecture 5.4.",
+    "path": "README.md",
+    "prior_credit": "Connelly, Ito, Martinez, Shevchenko, and Yang posed the full sufficiency implication as a conjecture. In the same paper they prove the divisibility case in Corollary 4.3, the one-factor case in Proposition 5.3, and the two-factor case at stride two in Proposition 4.5. The research dossier attributes a proof of the full sufficiency implication to Pacheco on MathDB. This attribution rests on the dossier report.",
+    "revision": "48be4a90053f8e6e54ab4c3864fe3869d818c51a",
+    "sha256": "24b540a3001a20785868d83aa54bbe502680049c498f87b6e7a38e8a2cd9de0c"
+  },
+  "source_digest": "24b540a3001a20785868d83aa54bbe502680049c498f87b6e7a38e8a2cd9de0c",
+  "sources": {
+    "README.md": {
+      "sha256": "24b540a3001a20785868d83aa54bbe502680049c498f87b6e7a38e8a2cd9de0c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (r k : ℕ) (a : Fin k → ℕ) (b : ℕ),\n    2 ≤ r → 1 ≤ k → (∀ i : Fin k, 1 ≤ a i) → 1 ≤ b →\n    ((∃ i : Fin k, r ∣ a i) ∨\n      b ≤ 1 + Finset.sum Finset.univ (fun i : Fin k => a i / r)) →\n    let qInteger (length : ℕ) : Polynomial ℕ :=\n      Finset.sum (Finset.range length) (fun j => (Polynomial.X : Polynomial ℕ) ^ j)\n    let strideFactor : Polynomial ℕ :=\n      Finset.sum (Finset.range b) (fun j => (Polynomial.X : Polynomial ℕ) ^ (r * j))\n    let p : Polynomial ℕ :=\n      Finset.prod Finset.univ (fun i : Fin k => qInteger (a i)) * strideFactor\n    ∃ m : ℕ,\n      (∀ i : ℕ, i < m → p.coeff i ≤ p.coeff (i + 1)) ∧\n      (∀ i : ℕ, m ≤ i → p.coeff (i + 1) ≤ p.coeff i)\n",
+    "state": "preparing",
+    "target_digest": "bf8966ba4fa8be4d9330fff6440e0e039d29545333109e3a807be490e1d1e8a7"
+  },
+  "target_id": "proposition"
+}
