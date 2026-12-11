@@ -24,6 +24,30 @@
           "value": "此猜想给出统一的充分条件，判定若干普通 q 整数与一个带步长的 q 整数相乘时，系数序列何时弱单峰。取整上界也涵盖所有普通因子的长度除以步长均有非零余数的某些情形。"
         }
       },
+      "review": {
+        "boundary_cases": "Stride two and a single ordinary factor are included. A length of one gives the constant factor one, equality in the floor bound qualifies, and the peak may occur at an endpoint or in a plateau. Internal zero coefficients remain in the sequence.",
+        "correspondence": {
+          "conclusion": "Every coefficient between the constant term and the leading term lies in the weakly increasing and then weakly decreasing sequence for some peak index. Lean expresses the two monotonicity ranges by adjacent inequalities on natural coefficient indices.",
+          "correspondence": "Finite indices enumerate all ordinary factors and all floor terms, and natural division by a positive stride is the floor quotient. The two polynomial sums and the product realize the paper’s factors over natural coefficients. Appending a zero tail preserves the finite unimodality condition by nonnegativity.",
+          "definitions": "Page 1 defines a q-integer as a finite geometric sum and uses weak inequalities for unimodality. Substitution of the stride power for q multiplies each exponent by the stride.",
+          "hypotheses": "The stride is at least two, there is at least one ordinary factor, and all lengths are positive. Either the stride divides some ordinary length or the length of the stride factor is at most one plus the sum of the floor quotients.",
+          "reviewer": "site-review-_CD6EncKm6-Rzzh0HeEpZ8AxrpkoCH6bkYW5EAmHzIU",
+          "scope": "The target is the forward implication in the first sentence of Conjecture 5.4, over the full parameter range. The separately stated restricted necessity implication begins in the final sentence. Corollary 4.3 and Propositions 4.5 and 5.3 prove partial cases of the frozen implication.",
+          "source_statement": "The first sentence and displayed condition of Conjecture 5.4 in Section 5.2, page 14 of arXiv version 1, assert weak unimodality of the product under an arithmetic disjunction."
+        },
+        "dependencies": "The frozen file imports Mathlib for natural arithmetic, finite sums and products, and polynomial coefficients. Its local definitions specify the whole proposition. The source attribution uses the original paper and the later report is credited to the dossier.",
+        "domains": "Positive integers in the paper correspond to the positive natural lengths and lower bounds in Lean. The paper’s one-based ordinary factor indices correspond bijectively to Fin k, and polynomial coefficients are natural numbers.",
+        "evidence": {
+          "audit_sha256": "7a045e627973272e4d7ed1ac20aeb931ade64d0a35a0846f3320ca5ef6f98b7b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "51930d89501c37673a37153dc6a7864c4687107b605250fff7ec0d066c6b7b6e"
+        },
+        "nonvacuity": "With stride two and all lengths one the floor bound holds at equality and the product is constant. With stride two, one ordinary factor of length two and stride-factor length three, divisibility holds while the floor bound fails.",
+        "preparer": "site-publication-48be4a90053f8e6e54ab4c3864fe3869d818c51a",
+        "reviewer": "site-review-_CD6EncKm6-Rzzh0HeEpZ8AxrpkoCH6bkYW5EAmHzIU",
+        "source_sha256": "24b540a3001a20785868d83aa54bbe502680049c498f87b6e7a38e8a2cd9de0c",
+        "target_digest": "bf8966ba4fa8be4d9330fff6440e0e039d29545333109e3a807be490e1d1e8a7"
+      },
       "source": {
         "authors": [
           "Brendan B. Connelly",
@@ -38,7 +62,7 @@
         "revision": "48be4a90053f8e6e54ab4c3864fe3869d818c51a",
         "sha256": "24b540a3001a20785868d83aa54bbe502680049c498f87b6e7a38e8a2cd9de0c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bf8966ba4fa8be4d9330fff6440e0e039d29545333109e3a807be490e1d1e8a7"
     }
   }
