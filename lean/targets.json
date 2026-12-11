@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-023037-4B41-ConnellyQIntegerProductUnimodalitySufficiency",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $s$, write $[s]_x=\\sum_{j=0}^{s-1}x^j$. Let $r\\ge 2$ and $k\\ge 1$ be integers, and let $a_1,\\ldots,a_k,b$ be positive integers. Suppose that $r\\mid a_i$ for at least one $i\\in\\{1,\\ldots,k\\}$, or that\n$$\nb\\le 1+\\sum_{i=1}^k\\left\\lfloor\\frac{a_i}{r}\\right\\rfloor.\n$$\nProve that the coefficient sequence of\n$$\nP(q)=\\left(\\prod_{i=1}^k[a_i]_q\\right)[b]_{q^r}\n$$\nis weakly unimodal.",
+          "title": "Sufficiency in Connelly et al.’s conjecture on unimodal products of q-integers",
+          "value": "The conjecture gives a uniform criterion for weak unimodality of a product of ordinary q-integers and one q-integer with spaced exponents. Its floor bound covers cases in which every ordinary length has nonzero remainder upon division by the stride."
+        },
+        "zh": {
+          "statement": "对每个正整数 $s$，记 $[s]_x=\\sum_{j=0}^{s-1}x^j$。设 $r\\ge 2$、$k\\ge 1$ 都是整数，且 $a_1,\\ldots,a_k,b$ 都是正整数。若至少存在一个 $i\\in\\{1,\\ldots,k\\}$ 使得 $r\\mid a_i$，或满足\n$$\nb\\le 1+\\sum_{i=1}^k\\left\\lfloor\\frac{a_i}{r}\\right\\rfloor,\n$$\n证明多项式\n$$\nP(q)=\\left(\\prod_{i=1}^k[a_i]_q\\right)[b]_{q^r}\n$$\n的系数序列弱单峰。",
+          "title": "Connelly 等人关于 q 整数乘积单峰性的充分性猜想",
+          "value": "此猜想给出统一的充分条件，判定若干普通 q 整数与一个带步长的 q 整数相乘时，系数序列何时弱单峰。取整上界也涵盖所有普通因子的长度除以步长均有非零余数的某些情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Brendan B. Connelly",
+          "Ezekiel Ito",
+          "Thomas C. Martinez",
+          "Olha Shevchenko",
+          "Kacey Yang"
+        ],
+        "locator": "Page 14, Section 5.2, opening sentence and displayed condition of Conjecture 5.4.",
+        "path": "README.md",
+        "prior_credit": "Connelly, Ito, Martinez, Shevchenko, and Yang posed the full sufficiency implication as a conjecture. In the same paper they prove the divisibility case in Corollary 4.3, the one-factor case in Proposition 5.3, and the two-factor case at stride two in Proposition 4.5. The research dossier attributes a proof of the full sufficiency implication to Pacheco on MathDB. This attribution rests on the dossier report.",
+        "revision": "48be4a90053f8e6e54ab4c3864fe3869d818c51a",
+        "sha256": "24b540a3001a20785868d83aa54bbe502680049c498f87b6e7a38e8a2cd9de0c"
+      },
+      "state": "preparing",
+      "target_digest": "bf8966ba4fa8be4d9330fff6440e0e039d29545333109e3a807be490e1d1e8a7"
+    }
+  }
 }
